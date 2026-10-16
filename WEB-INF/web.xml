@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Hostel Application System</display-name>
+    <description>Complete Hostel Application Management System</description>
+
+    <!-- ======================== -->
+    <!--   SERVLET DEFINITIONS   -->
+    <!-- ======================== -->
+
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.RegisterServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.LoginServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.LogoutServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminLoginServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminLoginServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminLogoutServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminLogoutServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>ProfileServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.ProfileServlet</servlet-class>
+        <multipart-config>
+            <file-size-threshold>1048576</file-size-threshold>
+            <max-file-size>10485760</max-file-size>
+            <max-request-size>15728640</max-request-size>
+        </multipart-config>
+    </servlet>
+
+    <servlet>
+        <servlet-name>ApplicationServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.ApplicationServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>RoomServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.RoomServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>NotificationServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.NotificationServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminDashboardServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminDashboardServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminApplicationServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminApplicationServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminRoomServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminRoomServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminHostelServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminHostelServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminStudentServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminStudentServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminNotificationServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminNotificationServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>ComplaintServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.ComplaintServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminComplaintServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminComplaintServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>PaymentServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.PaymentServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminPaymentServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminPaymentServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>VacateServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.VacateServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AdminVacateServlet</servlet-name>
+        <servlet-class>com.hostel.servlets.AdminVacateServlet</servlet-class>
+    </servlet>
+
+    <!-- ============================ -->
+    <!--   SERVLET MAPPINGS           -->
+    <!-- ============================ -->
+
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminLoginServlet</servlet-name>
+        <url-pattern>/admin/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminLogoutServlet</servlet-name>
+        <url-pattern>/admin/logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ProfileServlet</servlet-name>
+        <url-pattern>/profile</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ApplicationServlet</servlet-name>
+        <url-pattern>/application</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>RoomServlet</servlet-name>
+        <url-pattern>/rooms</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>NotificationServlet</servlet-name>
+        <url-pattern>/notifications</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminDashboardServlet</servlet-name>
+        <url-pattern>/admin/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminApplicationServlet</servlet-name>
+        <url-pattern>/admin/applications</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminRoomServlet</servlet-name>
+        <url-pattern>/admin/rooms</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminHostelServlet</servlet-name>
+        <url-pattern>/admin/hostels</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminStudentServlet</servlet-name>
+        <url-pattern>/admin/students</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminNotificationServlet</servlet-name>
+        <url-pattern>/admin/notifications</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ComplaintServlet</servlet-name>
+        <url-pattern>/complaints</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminComplaintServlet</servlet-name>
+        <url-pattern>/admin/complaints</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>PaymentServlet</servlet-name>
+        <url-pattern>/payments</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminPaymentServlet</servlet-name>
+        <url-pattern>/admin/payments</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>VacateServlet</servlet-name>
+        <url-pattern>/vacate</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminVacateServlet</servlet-name>
+        <url-pattern>/admin/vacate</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================ -->
+    <!--   WELCOME FILE               -->
+    <!-- ============================ -->
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ============================ -->
+    <!--   SESSION CONFIG             -->
+    <!-- ============================ -->
+
+    <session-config>
+        <session-timeout>60</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+    </session-config>
+
+    <!-- ============================ -->
+    <!--   ERROR PAGES                -->
+    <!-- ============================ -->
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>403</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+</web-app>

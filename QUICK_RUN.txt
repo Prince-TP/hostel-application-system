@@ -1,0 +1,113 @@
+🎯 HOSTELHUB - QUICK LINKS & RUN URL
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 RUN THE APPLICATION:
+
+  http://localhost:8080/Hstler/
+
+  (Make sure to follow the setup steps below first!)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 SETUP STEPS:
+
+1️⃣  START MYSQL:
+    Open Command Prompt and run:
+    net start MySQL80
+
+2️⃣  CREATE DATABASE:
+    mysql -u root -p < c:\Apache\apache-tomcat-10.1.50\webapps\Hstler\database\setup-complete.sql
+
+3️⃣  START TOMCAT:
+    cd c:\Apache\apache-tomcat-10.1.50\bin
+    startup.bat
+
+4️⃣  OPEN IN BROWSER:
+    http://localhost:8080/Hstler/
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚡ QUICK START (One-Click):
+
+    Double-click this file:
+    c:\Apache\apache-tomcat-10.1.50\webapps\Hstler\START.bat
+
+    This automatically:
+    - Starts MySQL
+    - Starts Tomcat
+    - Opens the application in your browser
+
+═══════════════════════════════════════════════════════════════════════════════
+
+👤 LOGIN CREDENTIALS:
+
+Student Account:
+  Email:    john@student.com
+  Password: student123
+
+Admin Account:
+  Email:    admin@hostel.com
+  Password: admin
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION URLs (After Application Starts):
+
+Home Page:
+  http://localhost:8080/Hstler/
+
+Setup Guide:
+  http://localhost:8080/Hstler/SETUP_GUIDE.html
+
+Student Login:
+  http://localhost:8080/Hstler/login.jsp
+
+Admin Login:
+  http://localhost:8080/Hstler/admin-login.jsp
+
+Database Test:
+  http://localhost:8080/Hstler/test-db.jsp
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ WHAT TO TEST:
+
+After Logging In:
+  1. Browse the "Browse Rooms" page to see 12 available rooms
+  2. Filter rooms by hostel, type, price, etc.
+  3. Click "Apply Now" to request a room
+  4. Check "Application Status" to track your request
+  5. View "Notifications" for updates
+  6. Scroll down and look for floating ▲▼ buttons in the bottom-right
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📁 KEY FILES:
+
+Application Home:
+  c:\Apache\apache-tomcat-10.1.50\webapps\Hstler\
+
+Quick Start Script:
+  c:\Apache\apache-tomcat-10.1.50\webapps\Hstler\START.bat
+
+Database Setup:
+  c:\Apache\apache-tomcat-10.1.50\webapps\Hstler\database\setup-complete.sql
+
+Documentation:
+  c:\Apache\apache-tomcat-10.1.50\webapps\Hstler\SETUP_GUIDE.html
+  c:\Apache\apache-tomcat-10.1.50\webapps\Hstler\README.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 YOU'RE ALL SET!
+
+Your HostelHub application is:
+  ✓ Fully built
+  ✓ Completely configured
+  ✓ Fully documented
+  ✓ Ready to run
+
+Start with: http://localhost:8080/Hstler/
+
+═══════════════════════════════════════════════════════════════════════════════

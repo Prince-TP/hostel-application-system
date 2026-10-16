@@ -1,0 +1,11 @@
+.uploads/
+/uploads/*
+!/uploads/README.txt
+admin_cookie.txt
+cookie.txt
+student_cookie.txt
+/WEB-INF/classes/
+*.class
+*.log
+Thumbs.db
+.DS_Store

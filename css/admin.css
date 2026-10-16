@@ -1,0 +1,250 @@
+/* Admin Portal Additional Styles */
+/* Uses same base as style.css */
+
+.admin-sidebar { background: linear-gradient(180deg, #0a0e27 0%, #0d1033 100%); }
+
+.admin-sidebar .sidebar-logo-icon {
+    background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%);
+}
+
+.admin-sidebar .sidebar-logo-text {
+    background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.admin-sidebar .sidebar-nav-item.active {
+    background: rgba(239, 68, 68, 0.1);
+    border-left-color: #ef4444;
+}
+
+.admin-sidebar .sidebar-nav-item:hover {
+    background: rgba(239, 68, 68, 0.08);
+    border-left-color: rgba(239, 68, 68, 0.5);
+}
+
+/* Admin stat cards - red/orange theme */
+.stat-card-admin { border-color: rgba(239,68,68,0.15); }
+.stat-card-admin:hover {
+    border-color: #ef4444;
+    box-shadow: 0 0 20px rgba(239,68,68,0.2);
+}
+
+/* Application action buttons */
+.action-approve {
+    background: rgba(16,185,129,0.15);
+    color: #10b981;
+    border: 1px solid rgba(16,185,129,0.3);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.action-approve:hover {
+    background: #10b981;
+    color: white;
+}
+
+.action-reject {
+    background: rgba(239,68,68,0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239,68,68,0.3);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.action-reject:hover {
+    background: #ef4444;
+    color: white;
+}
+
+.action-waitlist {
+    background: rgba(245,158,11,0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245,158,11,0.3);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.action-waitlist:hover {
+    background: #f59e0b;
+    color: white;
+}
+
+/* Admin charts placeholder */
+.chart-area {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Occupancy bar */
+.occupancy-bar {
+    height: 10px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.occupancy-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #10b981, #06b6d4);
+    transition: width 0.8s ease;
+}
+
+.occupancy-fill.high {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+/* ========== GLOBAL SCROLLBAR (MATCH REFERENCE IMAGE) ========== */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #737373 #0a0e27;
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #8a8f9c #0a0e27;
+}
+
+::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+    background: #0a0e27;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0e27;
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: inset 1px 0 0 rgba(0,0,0,0.25);
+}
+
+::-webkit-scrollbar-track-piece {
+    background: #0a0e27;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6b7280;
+    border-radius: 9999px;
+    border: 3px solid #0a0e27;
+    min-height: 64px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25),
+                inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: background 0.15s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: #d1d5db;
+}
+
+::-webkit-scrollbar-corner {
+    background: #0a0e27;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* VERTICAL ARROW BUTTONS */
+::-webkit-scrollbar-button:single-button:vertical {
+    display: block;
+    width: 14px;
+    background-color: #0a0e27;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 12px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+    height: 18px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 5 L20 17 L4 17 Z' fill='%239ca3af' stroke='%239ca3af' stroke-width='0.5' stroke-linejoin='round'/></svg>");
+    background-size: 10px 10px;
+    background-position: center 3px;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
+    background-color: #1f1a2c;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 5 L20 17 L4 17 Z' fill='%23ffffff'/></svg>");
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement:active {
+    background-color: #ef4444;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 5 L20 17 L4 17 Z' fill='%23ffffff'/></svg>");
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment {
+    height: 18px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 19 L20 7 L4 7 Z' fill='%239ca3af'/></svg>");
+    background-size: 10px 10px;
+    background-position: center 5px;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment:hover {
+    background-color: #1f1a2c;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 19 L20 7 L4 7 Z' fill='%23ffffff'/></svg>");
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment:active {
+    background-color: #ef4444;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 19 L20 7 L4 7 Z' fill='%23ffffff'/></svg>");
+}
+
+::-webkit-scrollbar-button:vertical:start:increment,
+::-webkit-scrollbar-button:vertical:end:decrement,
+::-webkit-scrollbar-button:horizontal:start:increment,
+::-webkit-scrollbar-button:horizontal:end:decrement {
+    display: none;
+}
+
+/* HORIZONTAL SCROLLBAR */
+::-webkit-scrollbar-button:single-button:horizontal {
+    display: block;
+    height: 14px;
+    background-color: #0a0e27;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 10px 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.04);
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-button:single-button:horizontal:decrement {
+    width: 18px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M5 12 L17 20 L17 4 Z' fill='%239ca3af'/></svg>");
+}
+::-webkit-scrollbar-button:single-button:horizontal:decrement:hover {
+    background-color: #1f1a2c;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M5 12 L17 20 L17 4 Z' fill='%23ffffff'/></svg>");
+}
+::-webkit-scrollbar-button:single-button:horizontal:increment {
+    width: 18px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M19 12 L7 20 L7 4 Z' fill='%239ca3af'/></svg>");
+}
+::-webkit-scrollbar-button:single-button:horizontal:increment:hover {
+    background-color: #1f1a2c;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M19 12 L7 20 L7 4 Z' fill='%23ffffff'/></svg>");
+}
