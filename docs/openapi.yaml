@@ -1,0 +1,864 @@
+openapi: 3.0.3
+info:
+  title: Smart Hostel Management API
+  version: 1.0.0
+  description: |
+    Laravel 12 REST API for student accommodation, hostel operations, bookings,
+    and payment records. Send JSON and include `Accept: application/json`.
+    Protected endpoints require a Sanctum personal access token in the
+    `Authorization: Bearer <token>` header.
+servers:
+  - url: ../api/v1
+    description: Current Smart Hostel server
+tags:
+  - name: System
+  - name: Authentication
+  - name: Profile and dashboard
+  - name: Hostels and rooms
+  - name: Applications
+  - name: Bookings
+  - name: Payments
+  - name: Administration
+  - name: Student services
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    servers:
+      - url: ../api
+        description: Current Smart Hostel server
+    get:
+      tags: [System]
+      security: []
+      summary: Check API and database connectivity
+      responses:
+        "200":
+          description: The API and database are available
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, database]
+                properties:
+                  ok: { type: boolean }
+                  database: { type: string, enum: [connected] }
+              example: { ok: true, database: connected }
+        "503":
+          description: The database is unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, database]
+                properties:
+                  ok: { type: boolean }
+                  database: { type: string, enum: [disconnected] }
+              example: { ok: false, database: disconnected }
+  /auth/register:
+    post:
+      tags: [Authentication]
+      security: []
+      summary: Register a student and issue a token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password, password_confirmation]
+              properties:
+                name: { type: string, maxLength: 150 }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                password_confirmation: { type: string }
+                phone: { type: string }
+                gender: { type: string }
+                course: { type: string }
+                department: { type: string }
+                year_of_study: { type: integer, minimum: 1, maximum: 12 }
+                registration_number: { type: string }
+                nationality: { type: string }
+            example:
+              name: Alex Student
+              email: alex@example.test
+              password: A-secure-password-1
+              password_confirmation: A-secure-password-1
+              phone: "+250700000000"
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /auth/login:
+    post:
+      tags: [Authentication]
+      security: []
+      summary: Sign in and issue a Sanctum token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+            example: { email: student@example.test, password: "A-secure-password-1" }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /auth/logout:
+    post:
+      tags: [Authentication]
+      summary: Revoke the current bearer token
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /auth/me:
+    get:
+      tags: [Authentication]
+      summary: Return the authenticated user's account and assigned hostels
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /profile:
+    get:
+      tags: [Profile and dashboard]
+      summary: Get the authenticated user's profile
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    patch:
+      tags: [Profile and dashboard]
+      summary: Update profile fields or change the password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                phone: { type: string }
+                gender: { type: string }
+                course: { type: string }
+                department: { type: string }
+                year_of_study: { type: integer, minimum: 1, maximum: 12 }
+                registration_number: { type: string }
+                date_of_birth: { type: string, format: date }
+                nationality: { type: string }
+                password: { type: string, minLength: 8 }
+                password_confirmation: { type: string }
+            example: { name: Alex Student, phone: "+250700000000", course: Computer Science }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /dashboard:
+    get:
+      tags: [Profile and dashboard]
+      summary: Get role-specific dashboard statistics and recent records
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /hostels:
+    get:
+      tags: [Hostels and rooms]
+      security: []
+      summary: List active hostels; filter by type or search text
+      parameters:
+        - { in: query, name: type, schema: { type: string, enum: [male, female, mixed] } }
+        - { in: query, name: search, schema: { type: string }, description: Match hostel name or location }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+    post:
+      tags: [Hostels and rooms]
+      summary: Create a hostel (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HostelInput" }
+            example: { name: North Residence, type: female, location: North campus, warden_name: Jamie Lee, total_capacity: 90 }
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /hostels/{hostel}:
+    parameters:
+      - { $ref: "#/components/parameters/id" }
+    get:
+      tags: [Hostels and rooms]
+      summary: Get a hostel and its room details
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Hostels and rooms]
+      summary: Replace hostel fields (admin, or manager assigned to it)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HostelInput" }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    patch:
+      tags: [Hostels and rooms]
+      summary: Update selected hostel fields (admin, or assigned manager)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HostelInput" }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    delete:
+      tags: [Hostels and rooms]
+      summary: Delete a hostel without historical applications or bookings (admin)
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /rooms:
+    get:
+      tags: [Hostels and rooms]
+      security: []
+      summary: Search rooms (public users and students see available rooms)
+      parameters:
+        - { in: query, name: hostel_id, schema: { type: integer } }
+        - { in: query, name: type, schema: { type: string, enum: [single, double, triple, quad, suite] } }
+        - { in: query, name: max_price, schema: { type: number, minimum: 0 } }
+        - { in: query, name: search, schema: { type: string }, description: Match room number or hostel name }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+    post:
+      tags: [Hostels and rooms]
+      summary: Create a room (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RoomInput" }
+            example: { hostel_id: 1, room_number: A-12, floor: "1", type: double, capacity: 2, price_per_semester: 56000, amenities: [Wi-Fi, Desk] }
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /rooms/{room}:
+    parameters:
+      - { $ref: "#/components/parameters/roomId" }
+    get:
+      tags: [Hostels and rooms]
+      summary: Get room details and hostel information
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Hostels and rooms]
+      summary: Replace room data (admin or assigned manager)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RoomInput" }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    patch:
+      tags: [Hostels and rooms]
+      summary: Update room data (admin or assigned manager)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RoomInput" }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    delete:
+      tags: [Hostels and rooms]
+      summary: Delete a room with no booking history (administrator only)
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /applications:
+    get:
+      tags: [Applications]
+      summary: List own applications; admins see all, managers see assigned hostels
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [pending, approved, rejected, waitlisted, cancelled] } }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Applications]
+      summary: Submit an application (student only; one pending/approved application at a time)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [hostel_id, academic_year, semester]
+              properties:
+                hostel_id: { type: integer }
+                room_id: { type: integer, nullable: true }
+                academic_year: { type: string, maxLength: 20 }
+                semester: { type: string, maxLength: 20 }
+                reason: { type: string }
+                special_needs: { type: string }
+                emergency_contact: { type: string }
+                emergency_phone: { type: string }
+            example: { hostel_id: 1, room_id: 1, academic_year: 2026/2027, semester: "1", reason: "I live far from campus." }
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /applications/{application}:
+    parameters:
+      - { $ref: "#/components/parameters/applicationId" }
+    get:
+      tags: [Applications]
+      summary: Get application details (owner, admin, or assigned manager)
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [Applications]
+      summary: Edit own pending application (reason, needs, emergency contact)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason: { type: string }
+                special_needs: { type: string }
+                emergency_contact: { type: string }
+                emergency_phone: { type: string }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    delete:
+      tags: [Applications]
+      summary: Withdraw own pending application or delete as admin
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /applications/{application}/decision:
+    patch:
+      tags: [Applications]
+      summary: Approve, reject, or waitlist an application (administrator only)
+      parameters:
+        - { in: path, name: application, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [approved, rejected, waitlisted] }
+                room_id: { type: integer }
+                admin_comments: { type: string }
+            example: { status: approved, room_id: 1, admin_comments: "Welcome to the residence." }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /bookings:
+    get:
+      tags: [Bookings]
+      summary: List own bookings; managers see assigned hostels, admins see all
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [Bookings]
+      summary: Create a booking directly (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id, room_id, academic_year, semester]
+              properties:
+                user_id: { type: integer }
+                room_id: { type: integer }
+                academic_year: { type: string }
+                semester: { type: string }
+                check_in_date: { type: string, format: date }
+                check_out_date: { type: string, format: date }
+            example: { user_id: 1, room_id: 1, academic_year: 2026/2027, semester: "1" }
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /bookings/{booking}:
+    parameters:
+      - { $ref: "#/components/parameters/bookingId" }
+    get:
+      tags: [Bookings]
+      summary: Get a booking (owner, administrator, or assigned manager)
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Bookings]
+      summary: Update booking dates, room, or status (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BookingUpdate" }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    patch:
+      tags: [Bookings]
+      summary: Partially update booking status or dates (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BookingUpdate" }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    delete:
+      tags: [Bookings]
+      summary: Delete a booking record (administrator only)
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /payments:
+    get:
+      tags: [Payments]
+      summary: List own payments; managers see assigned-hostel payments, admins see all
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [Payments]
+      summary: Record a payment against an owned booking (student) or on behalf of a user (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [booking_id, amount, payment_method, transaction_ref, academic_year, semester, payment_date]
+              properties:
+                booking_id: { type: integer }
+                amount: { type: number, exclusiveMinimum: 0 }
+                payment_method: { type: string }
+                transaction_ref: { type: string }
+                academic_year: { type: string }
+                semester: { type: string }
+                payment_date: { type: string, format: date }
+                notes: { type: string }
+            example: { booking_id: 1, amount: 56000, payment_method: "Mobile money", transaction_ref: TXN-2026-001, academic_year: 2026/2027, semester: "1", payment_date: "2026-09-01" }
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /payments/{payment}:
+    parameters:
+      - { $ref: "#/components/parameters/paymentId" }
+    get:
+      tags: [Payments]
+      summary: Get a payment record (owner, administrator, or assigned manager)
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Payments]
+      summary: Update payment verification status and note (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PaymentUpdate" }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    patch:
+      tags: [Payments]
+      summary: Partially update a payment (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PaymentUpdate" }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    delete:
+      tags: [Payments]
+      summary: Delete an unverified payment record (administrator only)
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /students:
+    get:
+      tags: [Administration]
+      summary: List student accounts and application/booking counts (administrator only)
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /students/{user}:
+    parameters:
+      - { in: path, name: user, required: true, schema: { type: integer } }
+    patch:
+      tags: [Administration]
+      summary: Update student profile fields or suspend/reactivate an account (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                phone: { type: string }
+                status: { type: string, enum: [active, suspended] }
+                course: { type: string }
+                department: { type: string }
+                year_of_study: { type: integer }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    delete:
+      tags: [Administration]
+      summary: Delete a student without booking history (administrator only)
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /managers:
+    post:
+      tags: [Administration]
+      summary: Create a hostel manager and assign hostels (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password, hostel_ids]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                hostel_ids: { type: array, items: { type: integer }, minItems: 1 }
+            example: { name: Morgan Manager, email: manager@example.test, password: "A-secure-password-1", hostel_ids: [1, 2] }
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /managers/{user}:
+    patch:
+      tags: [Administration]
+      summary: Replace a manager's hostel assignments (administrator only)
+      parameters:
+        - { in: path, name: user, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [hostel_ids]
+              properties:
+                hostel_ids: { type: array, items: { type: integer } }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /notifications:
+    get:
+      tags: [Student services]
+      summary: List personal and broadcast notifications
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [Student services]
+      summary: Send a personal or broadcast notification (administrator only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, message]
+              properties:
+                user_id: { type: integer, nullable: true }
+                title: { type: string, maxLength: 200 }
+                message: { type: string }
+                type: { type: string, enum: [info, success, warning, danger] }
+                is_broadcast: { type: boolean }
+                action_url: { type: string }
+            example: { title: "Application window closes soon", message: "Submit your request before Friday.", is_broadcast: true, type: info }
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /notifications/{notification}/read:
+    patch:
+      tags: [Student services]
+      summary: Mark an owned or broadcast notification as read
+      parameters:
+        - { in: path, name: notification, required: true, schema: { type: integer } }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /complaints:
+    get:
+      tags: [Student services]
+      summary: List own maintenance requests or requests for assigned hostels
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+    post:
+      tags: [Student services]
+      summary: Submit a maintenance complaint (student only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [hostel_id, category, title, description]
+              properties:
+                hostel_id: { type: integer }
+                room_id: { type: integer }
+                category: { type: string }
+                title: { type: string }
+                description: { type: string }
+                priority: { type: string, enum: [low, medium, high] }
+            example: { hostel_id: 1, category: Maintenance, title: "Desk lamp not working", description: "The desk light in my room needs a replacement.", priority: medium }
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /complaints/{complaint}:
+    patch:
+      tags: [Student services]
+      summary: Edit own pending complaint, or update its status as hostel staff
+      parameters:
+        - { in: path, name: complaint, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string }
+                description: { type: string }
+                status: { type: string, enum: [pending, in_progress, resolved, rejected] }
+                admin_remarks: { type: string }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /vacate-requests:
+    get:
+      tags: [Student services]
+      summary: List own vacate requests or those for assigned hostels
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+    post:
+      tags: [Student services]
+      summary: Submit a vacate request for an active booking (student only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [booking_id, vacate_date, reason]
+              properties:
+                booking_id: { type: integer }
+                vacate_date: { type: string, format: date }
+                reason: { type: string }
+            example: { booking_id: 1, vacate_date: "2027-01-15", reason: "My study placement is moving off campus." }
+      responses:
+        "201": { $ref: "#/components/responses/Created" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /vacate-requests/{vacateRequest}:
+    patch:
+      tags: [Student services]
+      summary: Approve or reject a vacate request (administrator or assigned manager)
+      parameters:
+        - { in: path, name: vacateRequest, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [approved, rejected] }
+                admin_remarks: { type: string }
+      responses:
+        "200": { $ref: "#/components/responses/Success" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum token
+  parameters:
+    id:
+      in: path
+      name: hostel
+      required: true
+      schema: { type: integer, minimum: 1 }
+    roomId:
+      in: path
+      name: room
+      required: true
+      schema: { type: integer, minimum: 1 }
+    applicationId:
+      in: path
+      name: application
+      required: true
+      schema: { type: integer, minimum: 1 }
+    bookingId:
+      in: path
+      name: booking
+      required: true
+      schema: { type: integer, minimum: 1 }
+    paymentId:
+      in: path
+      name: payment
+      required: true
+      schema: { type: integer, minimum: 1 }
+  schemas:
+    HostelInput:
+      type: object
+      required: [name, type]
+      properties:
+        name: { type: string, maxLength: 150 }
+        type: { type: string, enum: [male, female, mixed] }
+        location: { type: string }
+        description: { type: string }
+        warden_name: { type: string }
+        warden_phone: { type: string }
+        total_capacity: { type: integer, minimum: 0 }
+        amenities: { type: array, items: { type: string } }
+        status: { type: string, enum: [active, inactive] }
+    RoomInput:
+      type: object
+      required: [hostel_id, room_number, type, capacity, price_per_semester]
+      properties:
+        hostel_id: { type: integer }
+        room_number: { type: string }
+        floor: { type: string }
+        type: { type: string, enum: [single, double, triple, quad, suite] }
+        capacity: { type: integer, minimum: 1, maximum: 20 }
+        price_per_semester: { type: number, minimum: 0 }
+        status: { type: string, enum: [available, full, maintenance] }
+        amenities: { type: array, items: { type: string } }
+    BookingUpdate:
+      type: object
+      properties:
+        room_id: { type: integer }
+        check_in_date: { type: string, format: date, nullable: true }
+        check_out_date: { type: string, format: date, nullable: true }
+        status: { type: string, enum: [pending, confirmed, checked_in, completed, cancelled, vacated] }
+    PaymentUpdate:
+      type: object
+      properties:
+        status: { type: string, enum: [pending, verified, rejected] }
+        notes: { type: string, nullable: true }
+    Error:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        message: { type: string, example: The request could not be completed. }
+        errors: { type: object, additionalProperties: { type: array, items: { type: string } } }
+  responses:
+    Success:
+      description: Request succeeded
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success: { type: boolean, example: true }
+              message: { type: string, example: Request completed. }
+              data: {}
+          example: { success: true, message: Request completed., data: {} }
+    Created:
+      description: Record created
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success: { type: boolean, example: true }
+              message: { type: string }
+              data: {}
+    ValidationError:
+      description: Invalid input (Laravel validation)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { success: false, message: The submitted data is invalid., errors: { email: [The email field must be a valid email address.] } }
+    Unauthorized:
+      description: Missing or invalid authentication token
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { success: false, message: Unauthenticated. }
+    Forbidden:
+      description: Authenticated user lacks the required role or ownership
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { success: false, message: You are not allowed to perform this action. }
+    NotFound:
+      description: The record does not exist or is not visible to this user
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Conflict:
+      description: The requested state conflicts with existing records or capacity
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
