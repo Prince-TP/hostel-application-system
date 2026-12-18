@@ -13,7 +13,7 @@ Thumbs.db
 .env.*
 !.env.example
 /vendor/
-/node_modules/
+node_modules/
 /frontend/dist/
 /backend/dist/
 /storage/*.key
