@@ -14,6 +14,8 @@ Thumbs.db
 !.env.example
 /vendor/
 /node_modules/
+/frontend/dist/
+/backend/dist/
 /storage/*.key
 /storage/logs/*.log
 /storage/framework/cache/data/*

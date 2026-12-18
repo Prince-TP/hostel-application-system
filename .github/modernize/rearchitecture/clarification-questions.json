@@ -1,0 +1,563 @@
+{
+  "schema": "clarification-questions/v1",
+  "generated_at": "2026-12-18T06:44:11Z",
+  "user_input": "Perform the requested comprehensive structural migration of the hostel-management application at C:\\xamp\\htdocs\\Hstler: first determine from actual project evidence which mixed PHP/Laravel and Java servlet/JSP sources are active/source-of-truth, inventory existing features and database schema, then migrate to a React JavaScript + Tailwind frontend and Node.js + Express backend using PostgreSQL + Prisma, deployable as separate frontend/backend Vercel projects, preserving existing UI and all working business logic. Implement professionally structured frontend/ and backend/ code, env examples with DATABASE_URL placeholders only, Prisma schema/migrations/seed, Express API/serverless entrypoint, React pages/styles, Vercel configuration/docs as needed, and focused validation. Workspace: C:\\xamp\\htdocs\\Hstler. BRANCH: modernize/typescript-20261218064112. Do not create/switch branches; work directly on this prepared branch. Constraints: never read/print any .env secret values; never include any user-supplied Neon URL/password in files, outputs, commands, or artifacts; use placeholders only and state that exposed password needs rotation. Preserve all user worktree changes, including existing deletions (do not restore deleted files), and do not modify pre-existing changes in database/schema.sql, database/setup-complete.sql, or database/setup-db.bat; integrate around them. Do not delete original source or vendored dependencies until replacement is validated and every feature migrated; if safely completing that is not possible, retain originals/vendor and explain why. Avoid unrelated work. Pre-edit status had user deletions of several root/docs files and modifications to those three database files; account for this. No rulebook directory or active bias-patch file was found.",
+  "title": "Hostel application full-stack rewrite",
+  "assessment_snapshot": {
+    "intro": "The repository scan shows a mixed legacy application and user-requested React/Express/PostgreSQL/Prisma target:",
+    "bullets": [
+      "Composer manifest and artisan marker coexist with a Java/JSP source set; active/source-of-truth status still needs code evidence.",
+      "Recon counted 2,588 PHP LOC, 11,118 Java/JSP LOC, 2,078 JavaScript LOC, and 1,893 HTML/CSS LOC, excluding vendored and generated directories.",
+      "User requested separate Vercel projects, preserving UI and working business logic, and protecting existing worktree changes and database setup edits."
+    ]
+  },
+  "proposed_outcome": "Deliver the replacement in the existing repository's frontend/ and backend/ directories, preserve the current user-facing experience and confirmed business behavior, and avoid removing the legacy implementation until feature parity is validated.",
+  "scope": [
+    "frontend",
+    "backend",
+    "generic"
+  ],
+  "status": "awaiting_answers",
+  "questions": [
+    {
+      "id": "F1",
+      "kit": "frontend",
+      "field": "target.framework",
+      "title": "React version",
+      "question": "Which React major version should the JavaScript frontend target?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "React 19",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "React (version unspecified)",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "React 18",
+          "label": "React 18"
+        },
+        {
+          "value": "React 19",
+          "label": "React 19"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F2",
+      "kit": "frontend",
+      "field": "target.component_library",
+      "title": "Component approach",
+      "question": "Tailwind CSS is specified as the styling system. Should the UI use a component library on top of Tailwind, or custom React components styled with Tailwind only?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "shadcn/ui",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Tailwind-only (custom React components)",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "shadcn/ui",
+          "label": "shadcn/ui with Tailwind"
+        },
+        {
+          "value": "Tailwind-only (custom React components)",
+          "label": "Tailwind only; build custom accessible components"
+        },
+        {
+          "value": "DaisyUI",
+          "label": "DaisyUI"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F3",
+      "kit": "frontend",
+      "field": "visual.screenshots",
+      "title": "Current UI references",
+      "question": "Provide screenshot/recording file paths, a staging URL, or a Figma link for the current UI. If none are available, say so; the migration team will document and extract the existing presentation from project evidence before reproducing it.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": null,
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "F4",
+      "kit": "frontend",
+      "field": "visual.design_system",
+      "title": "Design system",
+      "question": "Confirm the design-token source for reproducing the current UI.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Match existing pixel-by-pixel using extracted CSS custom properties",
+      "default": "match existing pixel-by-pixel using extracted CSS custom properties",
+      "prefilled": true,
+      "prefilled_value": "Match existing pixel-by-pixel using extracted CSS custom properties",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Match existing pixel-by-pixel using extracted CSS custom properties",
+          "label": "Match existing UI using tokens extracted from current CSS"
+        },
+        {
+          "value": "Use a new design system (describe)",
+          "label": "Use a different design system"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F5",
+      "kit": "frontend",
+      "field": "compliance.accessibility",
+      "title": "Accessibility target",
+      "question": "Which accessibility standard should the new frontend target?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "WCAG 2.1 AA",
+      "default": "WCAG 2.1 AA",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "WCAG 2.1 AA",
+          "label": "WCAG 2.1 AA"
+        },
+        {
+          "value": "WCAG 2.2 AA",
+          "label": "WCAG 2.2 AA"
+        },
+        {
+          "value": "None / not required",
+          "label": "No formal target"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F6",
+      "kit": "frontend",
+      "field": "compatibility.browsers",
+      "title": "Browser support",
+      "question": "Which browsers/runtime versions are in scope?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "Modern evergreen browsers (latest 2 major versions)",
+      "default": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Modern evergreen browsers (latest 2 major versions)",
+          "label": "Chrome, Firefox, Safari, Edge — latest 2 major versions"
+        },
+        {
+          "value": "Other (specify)",
+          "label": "Other browser matrix"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F7",
+      "kit": "frontend",
+      "field": "responsive.breakpoints",
+      "title": "Responsive layout",
+      "question": "What responsive strategy should be used?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "Mobile-first using existing breakpoints detected from codebase",
+      "default": "mobile-first using existing breakpoints detected from codebase",
+      "prefilled": true,
+      "prefilled_value": "Preserve existing UI; derive responsive breakpoints from current implementation",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Mobile-first using existing breakpoints detected from codebase",
+          "label": "Mobile-first; derive breakpoints from existing UI"
+        },
+        {
+          "value": "Desktop-first",
+          "label": "Desktop-first"
+        },
+        {
+          "value": "Match existing layout exactly",
+          "label": "Preserve current responsive behavior"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F8",
+      "kit": "frontend",
+      "field": "i18n.locales",
+      "title": "Locales",
+      "question": "Which locales are in scope?",
+      "importance": "optional",
+      "impact": 1,
+      "recommended": null,
+      "default": "preserve current locales; keep existing i18n library if present",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "F9",
+      "kit": "frontend",
+      "field": "state_mgmt.preference",
+      "title": "Frontend state",
+      "question": "Do you have a preferred client-side state-management approach?",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": "Component state + server-state library",
+      "default": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Component state + server-state library",
+          "label": "Minimal local state plus a server-state library"
+        },
+        {
+          "value": "Redux Toolkit",
+          "label": "Redux Toolkit"
+        },
+        {
+          "value": "Zustand",
+          "label": "Zustand"
+        },
+        {
+          "value": "None / component state is enough",
+          "label": "React component state only"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F10",
+      "kit": "frontend",
+      "field": "routing.preference",
+      "title": "Frontend routing",
+      "question": "Do you have a preferred routing library/strategy?",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": "React Router",
+      "default": "use the de-facto router for the chosen target framework",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "React Router",
+          "label": "React Router"
+        },
+        {
+          "value": "TanStack Router",
+          "label": "TanStack Router"
+        },
+        {
+          "value": "De-facto router for chosen framework",
+          "label": "Use the de-facto React router"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B1",
+      "kit": "backend",
+      "field": "target.framework",
+      "title": "Node and Express versions",
+      "question": "Which Node.js and Express major versions should the backend use?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Node.js 22 + Express 5",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Node.js + Express (versions unspecified)",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Node.js 22 + Express 5",
+          "label": "Node.js 22 with Express 5"
+        },
+        {
+          "value": "Node.js 24 + Express 5",
+          "label": "Node.js 24 with Express 5"
+        },
+        {
+          "value": "Node.js 20 + Express 4",
+          "label": "Node.js 20 with Express 4"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B2",
+      "kit": "backend",
+      "field": "api.contract_preservation",
+      "title": "API compatibility",
+      "question": "How should any existing external API contracts be handled?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "must preserve",
+      "default": "must preserve",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must preserve",
+          "label": "Preserve endpoints, payloads, and status codes"
+        },
+        {
+          "value": "can break with versioning",
+          "label": "Allow a versioned API break while retaining compatibility where needed"
+        },
+        {
+          "value": "can break",
+          "label": "Full API redesign; no old clients to preserve"
+        },
+        {
+          "value": "partial: specify endpoints",
+          "label": "Preserve specified endpoints; identify them in the answer"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B3",
+      "kit": "backend",
+      "field": "data.migration_strategy",
+      "title": "Database data migration",
+      "question": "Which data migration approach should be used when moving the existing database to PostgreSQL + Prisma?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "TBD / assess in research phase",
+      "default": "TBD / assess in research phase",
+      "prefilled": true,
+      "prefilled_value": "Move to PostgreSQL + Prisma; strategy to determine after database inventory",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "new schema",
+          "label": "Design a new PostgreSQL schema and migrate/transform existing data"
+        },
+        {
+          "value": "in-place",
+          "label": "Keep the same database/schema and alter it in place"
+        },
+        {
+          "value": "dual-write",
+          "label": "Run both schemas with synchronized writes during cutover"
+        },
+        {
+          "value": "TBD / assess in research phase",
+          "label": "Determine after source schema and runtime assessment"
+        },
+        {
+          "value": "no migration",
+          "label": "Leave existing database untouched"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B4",
+      "kit": "backend",
+      "field": "auth.framework",
+      "title": "Authentication approach",
+      "question": "What authentication/authorization approach should the Express backend use?",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": "Preserve existing auth mechanism; detect from codebase",
+      "default": "preserve existing auth mechanism; detect from codebase",
+      "prefilled": true,
+      "prefilled_value": "Preserve all working business logic; auth details to confirm from source evidence",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve existing auth mechanism; detect from codebase",
+          "label": "Preserve existing authentication behavior and discover its mechanism"
+        },
+        {
+          "value": "Passport.js",
+          "label": "Passport.js"
+        },
+        {
+          "value": "Custom JWT/session",
+          "label": "Implement JWT/session authentication"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B5",
+      "kit": "backend",
+      "field": "nfr.sla",
+      "title": "Service-level targets",
+      "question": "What non-functional service-level targets apply?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": null,
+      "default": "match current production baseline; no regression",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "G1",
+      "kit": "generic",
+      "field": "success.definition",
+      "title": "Definition of done",
+      "question": "Confirm the definition of success for this rewrite.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": "feature parity with the current system; all existing user-facing behaviors preserved",
+      "prefilled": true,
+      "prefilled_value": "Migrate every verified feature and preserve the existing UI and all working business logic; validate the replacement before retiring legacy files.",
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "G2",
+      "kit": "generic",
+      "field": "out_of_scope",
+      "title": "Out-of-scope boundaries",
+      "question": "What should remain out of scope?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": null,
+      "default": "no explicit exclusions; agent will infer from project structure",
+      "prefilled": true,
+      "prefilled_value": "Avoid unrelated work; preserve all original source, vendored dependencies, existing deletions, and user changes until parity is verified; do not modify the user's pre-existing edits to database/schema.sql, database/setup-complete.sql, or database/setup-db.bat.",
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "G3",
+      "kit": "generic",
+      "field": "existing_tests.posture",
+      "title": "Existing test policy",
+      "question": "How should existing tests be treated during the migration?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "must pass",
+      "default": "must pass",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must pass",
+          "label": "All existing tests must pass"
+        },
+        {
+          "value": "can rewrite",
+          "label": "Replace with equivalent new-stack coverage"
+        },
+        {
+          "value": "ignore",
+          "label": "Legacy tests may be ignored; write focused new tests"
+        },
+        {
+          "value": "partial: specify",
+          "label": "Specify which suites must pass"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G4",
+      "kit": "generic",
+      "field": "target.output_location",
+      "title": "Rewrite output location",
+      "question": "Where should the rewritten application code be created?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "in-place: frontend/ and backend/",
+      "default": "new sibling directory: Hstler-new",
+      "prefilled": true,
+      "prefilled_value": "in-place: frontend/ and backend/",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "in-place: frontend/ and backend/",
+          "label": "In the current repository, under frontend/ and backend/"
+        },
+        {
+          "value": "new sibling directory: Hstler-new",
+          "label": "Create a new sibling directory named Hstler-new"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G5",
+      "kit": "generic",
+      "field": "constraints.additional",
+      "title": "Additional constraints",
+      "question": "Add any additional requirements, exclusions, dependencies, compliance rules, or operational constraints.",
+      "importance": "optional",
+      "impact": 5,
+      "recommended": null,
+      "default": "None beyond the decisions listed in this specification.",
+      "prefilled": true,
+      "prefilled_value": "Work on the already prepared branch without creating or switching branches. Never read or expose environment secrets or copy any supplied database URL/password; use DATABASE_URL placeholders only, and state that the exposed password needs rotation. Preserve user worktree changes and existing deletions, do not modify the existing user edits in database/schema.sql, database/setup-complete.sql, or database/setup-db.bat, and do not delete legacy sources or vendor until feature parity and validation are complete. Avoid unrelated changes.",
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    }
+  ]
+}

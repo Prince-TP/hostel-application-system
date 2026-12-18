@@ -1,0 +1,794 @@
+openapi: 3.0.3
+info:
+  title: Smart Hostel API
+  version: 1.0.0
+  description: |
+    REST API for hostel discovery, accommodation, payments, and administration.
+    Successful responses use the `{ success, message, data }` envelope.
+servers:
+  - url: /api/v1
+    description: Current API version
+security:
+  - BearerAuth: []
+tags:
+  - name: Authentication
+  - name: Profile
+  - name: Dashboard
+  - name: Hostels
+  - name: Rooms
+  - name: Managers
+  - name: Applications
+  - name: Bookings
+  - name: Payments
+  - name: Students
+  - name: Notifications
+  - name: Complaints
+  - name: Vacate requests
+paths:
+  /auth/register:
+    post:
+      tags: [Authentication]
+      summary: Register a student account
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /auth/login:
+    post:
+      tags: [Authentication]
+      summary: Log in and receive a bearer token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /auth/logout:
+    post:
+      tags: [Authentication]
+      summary: Revoke the current bearer token
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/me:
+    get:
+      tags: [Authentication]
+      summary: Get the authenticated user
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /profile:
+    get:
+      tags: [Profile]
+      summary: Get the authenticated user's profile
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+    patch:
+      tags: [Profile]
+      summary: Update the authenticated user's profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /dashboard:
+    get:
+      tags: [Dashboard]
+      summary: Get role-specific dashboard metrics and recent records
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+  /hostels:
+    get:
+      tags: [Hostels]
+      summary: List hostels
+      security: []
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+    post:
+      tags: [Hostels]
+      summary: Create a hostel (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /hostels/{hostel}:
+    parameters:
+      - $ref: '#/components/parameters/HostelId'
+    get:
+      tags: [Hostels]
+      summary: Get a hostel
+      security: []
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Hostels]
+      summary: Update a hostel (admin)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    put:
+      tags: [Hostels]
+      summary: Update a hostel (admin)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Hostels]
+      summary: Delete a hostel (admin)
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /rooms:
+    get:
+      tags: [Rooms]
+      summary: List available rooms
+      security: []
+      parameters:
+        - in: query
+          name: hostel_id
+          schema:
+            type: integer
+        - in: query
+          name: type
+          schema:
+            type: string
+        - in: query
+          name: search
+          schema:
+            type: string
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+    post:
+      tags: [Rooms]
+      summary: Create a room (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /rooms/{room}:
+    parameters:
+      - $ref: '#/components/parameters/RoomId'
+    get:
+      tags: [Rooms]
+      summary: Get a room
+      security: []
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Rooms]
+      summary: Update a room
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    put:
+      tags: [Rooms]
+      summary: Update a room
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Rooms]
+      summary: Delete a room (admin)
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /managers:
+    post:
+      tags: [Managers]
+      summary: Create a hostel manager (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /managers/{user}:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+    patch:
+      tags: [Managers]
+      summary: Update manager assignments (admin)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /applications:
+    get:
+      tags: [Applications]
+      summary: List applications visible to the authenticated user
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+    post:
+      tags: [Applications]
+      summary: Submit an accommodation application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /applications/{application}:
+    parameters:
+      - $ref: '#/components/parameters/ApplicationId'
+    get:
+      tags: [Applications]
+      summary: Get an application
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Applications]
+      summary: Update an application
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Applications]
+      summary: Delete a pending application
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /applications/{application}/decision:
+    parameters:
+      - $ref: '#/components/parameters/ApplicationId'
+    patch:
+      tags: [Applications]
+      summary: Approve or reject an application (admin/manager)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /bookings:
+    get:
+      tags: [Bookings]
+      summary: List bookings visible to the authenticated user
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+    post:
+      tags: [Bookings]
+      summary: Create a booking (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /bookings/{booking}:
+    parameters:
+      - $ref: '#/components/parameters/BookingId'
+    get:
+      tags: [Bookings]
+      summary: Get a booking
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Bookings]
+      summary: Update booking dates, room, or status (admin)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Bookings]
+      summary: Delete a booking (admin)
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /payments:
+    get:
+      tags: [Payments]
+      summary: List payments visible to the authenticated user
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+    post:
+      tags: [Payments]
+      summary: Record a payment against a booking or hostel
+      description: Students may record their own payments. Admins may also submit a payment for a specified user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /payments/{payment}:
+    parameters:
+      - $ref: '#/components/parameters/PaymentId'
+    get:
+      tags: [Payments]
+      summary: Get a payment
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Payments]
+      summary: Update payment status or notes (admin)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Payments]
+      summary: Delete an unverified payment (admin)
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /students:
+    get:
+      tags: [Students]
+      summary: List student accounts (admin)
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /students/{user}:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+    patch:
+      tags: [Students]
+      summary: Update a student account (admin)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Students]
+      summary: Delete a student without booking history (admin)
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /notifications:
+    get:
+      tags: [Notifications]
+      summary: List notifications for the authenticated user
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+    post:
+      tags: [Notifications]
+      summary: Send a notification or broadcast (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /notifications/{notification}/read:
+    parameters:
+      - $ref: '#/components/parameters/NotificationId'
+    patch:
+      tags: [Notifications]
+      summary: Mark a notification as read
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /complaints:
+    get:
+      tags: [Complaints]
+      summary: List complaints visible to the authenticated user
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+    post:
+      tags: [Complaints]
+      summary: Submit a maintenance complaint (student)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /complaints/{complaint}:
+    parameters:
+      - $ref: '#/components/parameters/ComplaintId'
+    patch:
+      tags: [Complaints]
+      summary: Update a complaint or its status
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /vacate-requests:
+    get:
+      tags: [Vacate requests]
+      summary: List vacate requests visible to the authenticated user
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+    post:
+      tags: [Vacate requests]
+      summary: Request to vacate a booking or room assignment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /vacate-requests/{vacateRequest}:
+    parameters:
+      - name: vacateRequest
+        in: path
+        required: true
+        schema:
+          type: integer
+    patch:
+      tags: [Vacate requests]
+      summary: Approve or reject a vacate request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: token
+  parameters:
+    HostelId:
+      name: hostel
+      in: path
+      required: true
+      schema:
+        type: integer
+    RoomId:
+      name: room
+      in: path
+      required: true
+      schema:
+        type: integer
+    UserId:
+      name: user
+      in: path
+      required: true
+      schema:
+        type: integer
+    ApplicationId:
+      name: application
+      in: path
+      required: true
+      schema:
+        type: integer
+    BookingId:
+      name: booking
+      in: path
+      required: true
+      schema:
+        type: integer
+    PaymentId:
+      name: payment
+      in: path
+      required: true
+      schema:
+        type: integer
+    NotificationId:
+      name: notification
+      in: path
+      required: true
+      schema:
+        type: integer
+    ComplaintId:
+      name: complaint
+      in: path
+      required: true
+      schema:
+        type: integer
+  schemas:
+    GenericRequest:
+      type: object
+      additionalProperties: true
+    RegistrationRequest:
+      type: object
+      required: [name, email, password, password_confirmation]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+        password_confirmation:
+          type: string
+          format: password
+        registration_number:
+          type: string
+        phone:
+          type: string
+        course:
+          type: string
+        department:
+          type: string
+        year_of_study:
+          type: integer
+        gender:
+          type: string
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+    PaymentRequest:
+      type: object
+      required: [amount, payment_method, transaction_ref, academic_year, semester, payment_date]
+      properties:
+        booking_id:
+          type: integer
+          description: Supply this or hostel_id.
+        hostel_id:
+          type: integer
+          description: Required when no booking_id is supplied.
+        room_id:
+          type: integer
+          nullable: true
+        user_id:
+          type: integer
+          description: Required for admin-created payments without a booking.
+        amount:
+          type: number
+          exclusiveMinimum: 0
+        payment_method:
+          type: string
+        transaction_ref:
+          type: string
+        academic_year:
+          type: string
+        semester:
+          type: string
+        payment_date:
+          type: string
+          format: date
+        notes:
+          type: string
+          nullable: true
+    ApiEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        data: {}
+    ErrorEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+  responses:
+    Success:
+      description: Request succeeded
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiEnvelope'
+    Created:
+      description: Resource created
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiEnvelope'
+    Unauthorized:
+      description: Authentication is required or invalid
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    Forbidden:
+      description: The authenticated user is not allowed to perform this action
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    ValidationError:
+      description: Request validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
