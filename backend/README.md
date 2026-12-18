@@ -30,7 +30,7 @@ Protected routes use the source API's role and ownership rules: students see onl
 
 ## Vercel deployment
 
-Create a separate Vercel project for this directory and set its Root Directory to `backend`. Vercel detects the exported Express app in `index.js` and routes requests through it as one serverless function; `vercel.json` sets a 30-second function duration. Configure `DATABASE_URL` with the Neon pooled URL, `DIRECT_URL` with the direct (unpooled) URL, and `FRONTEND_ORIGINS` with the exact deployed frontend origins (comma-separated if multiple). The API does not reflect arbitrary origins.
+Create a separate Vercel project for this directory and set its Root Directory to `backend`. Vercel detects the exported Express app in `index.js` and routes requests through it as one serverless function; `vercel.json` sets a 30-second function duration. Configure `DATABASE_URL` with the Neon pooled URL, `DIRECT_URL` with the direct (unpooled) URL, and `FRONTEND_ORIGINS` with any additional deployed frontend origins (comma-separated if multiple). The production frontend origin `https://hosteapp.vercel.app` and local development origin are allowed by default; the API does not reflect arbitrary origins.
 
 Create a separate Vercel project for `frontend/`, set its Root Directory to `frontend`, and set `VITE_API_URL` to the backend deployment URL ending in `/api/v1`. `VITE_API_URL` is public client configuration; never put database credentials or private secrets in it.
 

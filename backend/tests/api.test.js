@@ -80,7 +80,7 @@ test('API entry points respond with expected public health and catalog shapes', 
   assert.equal((await protectedResponse.json()).message, 'Unauthenticated.');
 });
 
-test('CORS allows configured local frontend origins and rejects arbitrary origins', async (t) => {
+test('CORS allows configured and deployed frontend origins and rejects arbitrary origins', async (t) => {
   const app = createApp({ prisma: fakePrisma() });
   const server = app.listen(0);
   await once(server, 'listening');
@@ -96,6 +96,17 @@ test('CORS allows configured local frontend origins and rejects arbitrary origin
   });
   assert.equal(allowed.status, 204);
   assert.equal(allowed.headers.get('access-control-allow-origin'), 'http://localhost:5173');
+
+  const deployedFrontend = await fetch(`${base}/api/v1`, {
+    method: 'OPTIONS',
+    headers: {
+      origin: 'https://hosteapp.vercel.app',
+      'access-control-request-method': 'POST',
+      'access-control-request-headers': 'content-type',
+    },
+  });
+  assert.equal(deployedFrontend.status, 204);
+  assert.equal(deployedFrontend.headers.get('access-control-allow-origin'), 'https://hosteapp.vercel.app');
 
   const rejected = await fetch(`${base}/api/v1`, {
     method: 'OPTIONS',

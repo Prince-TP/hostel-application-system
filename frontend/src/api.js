@@ -1,5 +1,8 @@
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
-const apiBaseUrl = (configuredApiUrl || 'http://localhost:3001/api/v1').replace(/\/+$/, '');
+const defaultApiUrl = import.meta.env.PROD
+  ? 'https://hostel-application-system-y56x.vercel.app/api/v1'
+  : 'http://localhost:3001/api/v1';
+const apiBaseUrl = (configuredApiUrl || defaultApiUrl).replace(/\/+$/, '');
 const tokenStorageKey = 'smart-hostel-token';
 
 export class ApiError extends Error {

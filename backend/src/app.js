@@ -9,12 +9,13 @@ const { errorHandler } = require('./lib/errors');
 
 function createApp({ prisma = prismaClient } = {}) {
   const app = express();
-  const allowedOrigins = new Set(
-    (process.env.FRONTEND_ORIGINS || 'http://localhost:5173')
+  const allowedOrigins = new Set([
+    ...(process.env.FRONTEND_ORIGINS || 'http://localhost:5173')
       .split(',')
       .map((origin) => origin.trim())
       .filter(Boolean),
-  );
+    'https://hosteapp.vercel.app',
+  ]);
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use((req, res, next) => {
