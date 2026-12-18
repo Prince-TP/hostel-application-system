@@ -40,6 +40,13 @@ test('API entry points respond with expected public health and catalog shapes', 
   assert.equal(swaggerConfig.status, 200);
   assert.match(await swaggerConfig.text(), /\/docs\/openapi\.yaml/);
 
+  for (const asset of ['swagger-ui-bundle.js', 'swagger-ui-standalone-preset.js']) {
+    const response = await fetch(`${base}/swagger/${asset}`);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /javascript/);
+    assert.doesNotMatch(await response.text(), /^\s*<!doctype html/i);
+  }
+
   const openapi = await fetch(`${base}/docs/openapi.yaml`);
   assert.equal(openapi.status, 200);
   assert.match(await openapi.text(), /^openapi: 3\.0\.3/m);
