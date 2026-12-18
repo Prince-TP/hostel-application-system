@@ -1,0 +1,127 @@
+.auth-wrap {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.auth-card {
+  width: min(100%, 460px);
+}
+
+.admin-auth-wrap {
+  min-height: 100vh;
+  align-items: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(239, 68, 68, .1) 0%, transparent 60%), #060818;
+  color: #f1f5f9;
+}
+
+.admin-auth-wrap .auth-panel {
+  flex-basis: min(100%, 440px);
+  padding: 0;
+  background: transparent;
+}
+
+.admin-auth-wrap .auth-card {
+  padding: 36px;
+  border: 1px solid rgba(239, 68, 68, .2);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .04);
+  box-shadow: none;
+  color: #f1f5f9;
+  backdrop-filter: blur(20px);
+}
+
+.admin-auth-wrap .auth-card h1 {
+  color: #fff;
+}
+
+.admin-auth-wrap .auth-card > p {
+  color: rgba(255, 255, 255, .6);
+}
+
+.admin-auth-wrap .form-label {
+  color: #cbd5e1;
+}
+
+.admin-auth-wrap .form-control {
+  border-color: rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .04);
+  color: #f1f5f9;
+}
+
+.admin-auth-wrap .form-control::placeholder {
+  color: #94a3b8;
+}
+
+.admin-auth-wrap .admin-back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.admin-auth-wrap .admin-back-link:hover {
+  color: #fff;
+}
+
+.admin-auth-wrap .text-center a {
+  color: #94a3b8;
+}
+
+.mobile-menu-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 25px;
+}
+
+@media (max-width: 720px) {
+  .mobile-menu-button {
+    display: block;
+  }
+
+  .auth-wrap {
+    min-height: calc(100vh - 130px);
+    padding: 16px;
+  }
+
+  .auth-panel {
+    flex-basis: 100%;
+    padding: 16px 0;
+  }
+
+  .admin-auth-wrap .auth-panel {
+    padding: 16px 0;
+  }
+
+  .topbar-links.mobile-open {
+    display: flex;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-links.mobile-open a {
+    padding: 9px 0;
+  }
+
+  .top-actions.mobile-open {
+    display: flex;
+    position: absolute;
+    top: 203px;
+    left: 0;
+    right: 0;
+    justify-content: center;
+    padding: 10px 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+}

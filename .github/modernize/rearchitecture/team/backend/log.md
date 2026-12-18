@@ -1,0 +1,6 @@
+## [backend-api] Implemented Express and Prisma backend
+- Codebase/domain discoveries: Laravel `routes/api.php` exposes 43 protected method/path shapes plus public health/info/catalog/auth routes; `HostelApiController` owns the detailed policy and status transitions. Java servlet auth stores SHA-256 hashes and room lifecycle uses `room_assignments`; Laravel API uses roles in `users` and `bookings`.
+- Wrong assumptions and corrections: the repository root has no `package.json`; initial npm invocation from root failed harmlessly, then install/build/test ran from `backend/`. A real database URL is intentionally unavailable, so Prisma schema validation used only the explicit placeholder and no schema push/seed was attempted.
+- Debugging dead-ends and what actually worked: Prisma Client generation and route tests run without a database; in-process HTTP tests with an injected Prisma fake verify response envelopes and route registration.
+- Techniques/patterns worth reusing: persist random bearer tokens as SHA-256 digests, centralize snake_case compatibility serialization and role policies, use PostgreSQL row locks for capacity-sensitive room transitions, and derive room occupancy from active booking statuses.
+- Learnings consumed: [none]

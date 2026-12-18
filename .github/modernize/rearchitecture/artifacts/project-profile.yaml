@@ -1,0 +1,50 @@
+project:
+  scope_path: "."
+  loc: 17677
+  languages: [PHP, Java, JavaScript, HTML, CSS]
+  git: true
+  structure:
+    app: "Laravel application sources"
+    routes: "Laravel routing"
+    database: "Existing schema and setup assets; preserve protected user changes"
+    WEB-INF: "Java servlet/JSP application configuration"
+    admin: "Root-level Java/JSP application pages"
+    css: "Existing frontend styles"
+    js: "Existing frontend scripts"
+  notes: "Mixed PHP/Laravel and Java servlet/JSP repository. Recon counted 2,588 PHP LOC, 11,118 Java/JSP LOC, 2,078 JavaScript LOC, and 1,893 HTML/CSS LOC while excluding vendored and generated folders. composer.json and artisan indicate Laravel; source-of-truth and active runtime must be established by the analysis task. User reports existing deletions and edits to database/schema.sql, database/setup-complete.sql, and database/setup-db.bat; preserve them unchanged. Do not inspect or propagate environment secrets."
+
+assessment:
+  change_type: rewrite
+  rationale: |
+    The user requested a cross-stack structural rewrite from the mixed PHP/Laravel and Java servlet/JSP codebase to React JavaScript, Node.js/Express, PostgreSQL, and Prisma, with split Vercel deployments. Repository-shape evidence confirms Composer/Laravel markers and a substantial Java/JSP source set. Establish which sources are active and authoritative from code evidence before feature and schema migration.
+  transformations:
+    - fromStack: "PHP / Laravel and Java Servlet / JSP"
+      fromStackVersion: null
+      toStack: "React JavaScript + Tailwind CSS"
+      toStackVersion: null
+    - fromStack: "PHP / Laravel and Java Servlet / JSP"
+      fromStackVersion: null
+      toStack: "Node.js + Express + PostgreSQL + Prisma"
+      toStackVersion: null
+  grouping_needed: false
+  deep_planning: undecided
+
+progress_sync:
+  run_id: "9a192df6-c1ac-4c8c-a16f-f86e5fbef4b2"
+  grouping_mode: none
+  execution_mode: saved
+  plan_start_time: "2026-12-18T06:44:11Z"
+  plan_completed_time: null
+  execution_start_time: null
+  execution_completed_time: null
+  validation_start_time: null
+  validation_completed_time: null
+  total_phases: null
+  completed_phases: 0
+  total_modules: 2
+  completed_modules: 0
+  total_tasks: null
+  completed_tasks: 0
+  total_commits: 3
+  build_verified: false
+  test_verified: false
