@@ -40,11 +40,19 @@ test('API entry points respond with expected public health and catalog shapes', 
   assert.equal(swaggerConfig.status, 200);
   assert.match(await swaggerConfig.text(), /\/docs\/openapi\.yaml/);
 
-  for (const asset of ['swagger-ui-bundle.js', 'swagger-ui-standalone-preset.js']) {
+  for (const asset of [
+    'swagger-ui.css',
+    'swagger-ui-bundle.js',
+    'swagger-ui-standalone-preset.js',
+    'favicon-32x32.png',
+    'favicon-16x16.png',
+  ]) {
     const response = await fetch(`${base}/swagger/${asset}`);
     assert.equal(response.status, 200);
-    assert.match(response.headers.get('content-type'), /javascript/);
-    assert.doesNotMatch(await response.text(), /^\s*<!doctype html/i);
+    assert.doesNotMatch(response.headers.get('content-type'), /text\/html/);
+    if (asset.endsWith('.js') || asset.endsWith('.css')) {
+      assert.doesNotMatch(await response.text(), /^\s*<!doctype html/i);
+    }
   }
 
   const openapi = await fetch(`${base}/docs/openapi.yaml`);

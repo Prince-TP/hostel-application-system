@@ -12,7 +12,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test",
-    "postinstall": "prisma generate",
+    "postinstall": "prisma generate && node scripts/copy-swagger-assets.js",
     "db:seed": "prisma db seed",
     "db:deploy": "prisma migrate deploy"
   },

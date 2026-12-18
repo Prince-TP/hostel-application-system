@@ -3,7 +3,7 @@
   "functions": {
     "index.js": {
       "maxDuration": 30,
-      "includeFiles": "{src/docs/**,node_modules/swagger-ui-dist/**}"
+      "includeFiles": "src/docs/**"
     }
   }
 }

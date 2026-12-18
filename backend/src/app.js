@@ -32,6 +32,7 @@ function createApp({ prisma = prismaClient } = {}) {
   });
   app.use(express.json({ limit: '1mb' }));
   app.use('/docs', express.static(path.resolve(__dirname, 'docs'), { index: false }));
+  app.use('/swagger', express.static(path.resolve(__dirname, 'docs/swagger-ui'), { index: false }));
   app.use('/swagger', swaggerUi.serve, swaggerUi.setup(null, {
     swaggerOptions: { url: '/docs/openapi.yaml' },
   }));

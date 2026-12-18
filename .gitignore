@@ -16,6 +16,7 @@ Thumbs.db
 node_modules/
 /frontend/dist/
 /backend/dist/
+/backend/src/docs/swagger-ui/
 /storage/*.key
 /storage/logs/*.log
 /storage/framework/cache/data/*
