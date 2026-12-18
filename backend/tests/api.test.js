@@ -29,7 +29,24 @@ test('API entry points respond with expected public health and catalog shapes', 
 
   const index = await fetch(`${base}/api/v1`);
   assert.equal(index.status, 200);
-  assert.equal((await index.json()).data.version, 'v1');
+  const indexData = (await index.json()).data;
+  assert.equal(indexData.version, 'v1');
+
+  const swagger = await fetch(`${base}/swagger`);
+  assert.equal(swagger.status, 200);
+  assert.match(await swagger.text(), /swagger-ui/i);
+
+  const swaggerConfig = await fetch(`${base}/swagger/swagger-ui-init.js`);
+  assert.equal(swaggerConfig.status, 200);
+  assert.match(await swaggerConfig.text(), /\/docs\/openapi\.yaml/);
+
+  const openapi = await fetch(`${base}/docs/openapi.yaml`);
+  assert.equal(openapi.status, 200);
+  assert.match(await openapi.text(), /^openapi: 3\.0\.3/m);
+
+  const postman = await fetch(`${base}/docs/smart-hostel.postman_collection.json`);
+  assert.equal(postman.status, 200);
+  assert.equal((await postman.json()).info.name, 'Smart Hostel API');
 
   const hostels = await fetch(`${base}/api/v1/hostels`);
   assert.equal(hostels.status, 200);

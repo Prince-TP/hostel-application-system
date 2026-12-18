@@ -15,7 +15,7 @@ Express 5 + Prisma 6 API for the Smart Hostel application. The Prisma schema is 
 
 ## API surface
 
-Base API: `/api`. Health check: `GET /api/health`. API information: `GET /api/v1`.
+Base API: `/api`. Health check: `GET /api/health`. API information: `GET /api/v1`. Interactive Swagger UI: `/swagger`; OpenAPI specification: `/docs/openapi.yaml`.
 
 The v1 routes cover:
 
@@ -42,4 +42,4 @@ Before the first deployment, apply migrations from a trusted local/CI environmen
 - This API migration is schema-only and imports no existing MySQL records.
 - `RoomAssignment` remains represented for compatibility with the servlet workflow; the new API uses `Booking` as the occupancy source.
 - The legacy Java admin login uses a separate `admins` table and session authentication, while this API authorizes administrative actions through `users.role = "admin"`. Legacy admin accounts are not imported; create an API admin through the optional seed bootstrap or a trusted database procedure. The servlet-only workflows still need parity review before deleting their sources.
-- Documentation/OpenAPI files and end-to-end checks against a live PostgreSQL database are not included in this bounded backend task.
+- The OpenAPI specification documents the v1 API; end-to-end checks against a live PostgreSQL database have not been run.

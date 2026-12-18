@@ -1,6 +1,8 @@
 require('dotenv').config({ path: require('node:path').resolve(__dirname, '../.env') });
 
 const express = require('express');
+const path = require('node:path');
+const swaggerUi = require('swagger-ui-express');
 const prismaClient = require('./db');
 const { createApiRouter } = require('./routes');
 const { errorHandler } = require('./lib/errors');
@@ -29,6 +31,10 @@ function createApp({ prisma = prismaClient } = {}) {
     return next();
   });
   app.use(express.json({ limit: '1mb' }));
+  app.use('/docs', express.static(path.resolve(__dirname, 'docs'), { index: false }));
+  app.use('/swagger', swaggerUi.serve, swaggerUi.setup(null, {
+    swaggerOptions: { url: '/docs/openapi.yaml' },
+  }));
   app.use('/api', createApiRouter(prisma));
   app.get('/healthz', async (req, res) => {
     try {
