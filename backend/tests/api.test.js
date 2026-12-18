@@ -27,6 +27,10 @@ test('API entry points respond with expected public health and catalog shapes', 
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const base = `http://127.0.0.1:${server.address().port}`;
 
+  const root = await fetch(base, { redirect: 'manual' });
+  assert.equal(root.status, 302);
+  assert.equal(root.headers.get('location'), '/swagger/');
+
   const index = await fetch(`${base}/api/v1`);
   assert.equal(index.status, 200);
   const indexData = (await index.json()).data;

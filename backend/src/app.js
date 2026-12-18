@@ -45,6 +45,7 @@ function createApp({ prisma = prismaClient } = {}) {
       return res.status(503).json({ status: 'error', database: 'disconnected' });
     }
   });
+  app.get('/', (req, res) => res.redirect(302, '/swagger/'));
   app.use((req, res) => res.status(404).json({ success: false, message: 'Not Found' }));
   app.use(errorHandler);
   return app;
